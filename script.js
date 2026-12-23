@@ -4,11 +4,11 @@ const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
 
 /* ---------- personalized greeting ---------- */
-const toName = (params.get("to") || "").trim();
-const fromName = (params.get("from") || "").trim();
-const customMsg = (params.get("msg") || "").trim();
-const theme = params.get("theme");
-let photoWho = params.get("who") === "them" ? "them" : "me";
+const toName = (params.get("to") || params.get("t") || "").trim();
+const fromName = (params.get("from") || params.get("f") || "").trim();
+const customMsg = (params.get("msg") || params.get("m") || "").trim();
+const theme = params.get("theme") || { r: "rose", e: "emerald" }[params.get("th")];
+let photoWho = (params.get("who") === "them" || params.get("w") === "1") ? "them" : "me";
 if (["midnight", "rose", "emerald"].includes(theme)) document.body.dataset.theme = theme;
 
 let curTo = "", curFrom = "", curMsg = "";
@@ -42,7 +42,7 @@ function updateCountdown() {
   }
   const target = now > christmas ? new Date(year + 1, 11, 25) : christmas;
   const sleeps = Math.ceil((target - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
-  el.textContent = sleeps === 1 ? "🎄 1 sleep till Christmas" : `🎄 ${sleeps} sleeps till Christmas`;
+  el.textContent = sleeps === 1 ? "🎄 1 sleep left" : `🎄 ${sleeps} sleeps left`;
 }
 updateCountdown();
 setInterval(updateCountdown, 60000);
@@ -278,16 +278,22 @@ $("#wishForm").addEventListener("submit", (e) => {
 function buildLink() {
   const base = location.protocol.startsWith("http")
     ? location.origin + location.pathname
-    : location.href.split("?")[0];
+    : location.href.split("?")[0].split("#")[0];
   const p = new URLSearchParams();
   const to = $("#inTo").value.trim(), from = $("#inFrom").value.trim(), msg = $("#inMsg").value.trim();
-  if (to) p.set("to", to);
-  if (from) p.set("from", from);
-  if (msg) p.set("msg", msg);
-  p.set("theme", $("#inTheme").value);
-  if (photoWho === "them") p.set("who", "them");
-  let link = base + "?" + p.toString();
-  if (photoData) link += "#p=" + encodeURIComponent(photoData);
+  if (to) p.set("t", to);
+  if (from) p.set("f", from);
+  if (msg) p.set("m", msg);
+  const th = { rose: "r", emerald: "e" }[$("#inTheme").value];
+  if (th) p.set("th", th);
+  if (photoWho === "them") p.set("w", "1");
+  let link = base + (p.toString() ? "?" + p.toString() : "");
+  const includePhoto = !$("#inPhotoLink") || $("#inPhotoLink").checked;
+  if (photoData && includePhoto) {
+    const type = photoData.startsWith("data:image/webp") ? "w" : "j";
+    const b64 = photoData.split(",")[1].replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    link += "#p=" + type + "." + b64;
+  }
   return link;
 }
 ["inTo", "inFrom", "inMsg"].forEach((id) => {
@@ -352,8 +358,17 @@ function setPhoto(src) {
   if (photoUrl && /^https?:\/\//.test(photoUrl)) { setPhoto(photoUrl); return; }
   if (location.hash.startsWith("#p=")) {
     try {
-      const data = decodeURIComponent(location.hash.slice(3));
-      if (data.startsWith("data:image/")) { photoData = data; setPhoto(data); }
+      const raw = location.hash.slice(3);
+      if (raw.startsWith("w.") || raw.startsWith("j.")) {
+        let b64 = raw.slice(2).replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const mime = raw[0] === "w" ? "image/webp" : "image/jpeg";
+        photoData = "data:" + mime + ";base64," + b64;
+        setPhoto(photoData);
+      } else {
+        const data = decodeURIComponent(raw);
+        if (data.startsWith("data:image/")) { photoData = data; setPhoto(data); }
+      }
     } catch { /* ignore broken photo */ }
   }
 })();
@@ -362,17 +377,21 @@ $("#inPhoto").addEventListener("change", async (e) => {
   if (!file) return;
   try {
     const bitmap = await createImageBitmap(file);
-    const make = (size, quality) => {
+    const make = (size, quality, type = "image/jpeg") => {
       const c = document.createElement("canvas");
       c.width = size; c.height = size;
       const side = Math.min(bitmap.width, bitmap.height);
       c.getContext("2d").drawImage(bitmap,
         (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side,
         0, 0, size, size);
-      return c.toDataURL("image/jpeg", quality);
+      return c.toDataURL(type, quality);
     };
-    photoData = make(112, 0.52);
-    if (photoData.length > 14000) photoData = make(84, 0.45);
+    const webp = make(84, 0.46, "image/webp");
+    photoData = webp.startsWith("data:image/webp") ? webp : make(84, 0.46);
+    if (photoData.length > 6500) {
+      const small = make(64, 0.42, "image/webp");
+      photoData = small.startsWith("data:image/webp") ? small : make(64, 0.42);
+    }
     setPhoto(photoData);
     $("#photoNote").textContent = "Photo is inside the globe and tucked into your link ✨";
     burst(innerWidth * 0.14, innerHeight * 0.72, 18);
