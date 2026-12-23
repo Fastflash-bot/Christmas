@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#07142e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Once Upon a Christmas | M✦ MARRYANNN</title>
+<meta name="description" content="A fairytale Christmas wish you can personalize and send to someone you love.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="midnight">
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="aurora aurora-one" aria-hidden="true"></div>
+<div class="aurora aurora-two" aria-hidden="true"></div>
+
+<!-- Fairytale landscape -->
+<svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="sky-top"/><stop offset=".55" class="sky-mid"/><stop offset="1" class="sky-low"/>
+    </linearGradient>
+    <radialGradient id="moonGlow"><stop offset="0" stop-color="#fff7d6" stop-opacity=".95"/><stop offset=".45" stop-color="#ffe9a8" stop-opacity=".35"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+    <path id="pine" d="M0,-90 L22,-48 L12,-48 L30,-12 L16,-12 L36,28 L8,28 L8,48 L-8,48 L-8,28 L-36,28 L-16,-12 L-30,-12 L-12,-48 L-22,-48 Z"/>
+  </defs>
+  <rect width="1440" height="900" fill="url(#sky)"/>
+  <circle cx="1180" cy="150" r="150" fill="url(#moonGlow)"/>
+  <circle cx="1180" cy="150" r="54" fill="#fff3cf"/>
+  <circle cx="1160" cy="132" r="9" fill="#f3dfae"/><circle cx="1202" cy="168" r="7" fill="#f3dfae"/><circle cx="1188" cy="118" r="5" fill="#f3dfae"/>
+  <polygon class="mountain far" points="0,560 220,330 390,520 560,300 760,540 940,350 1130,545 1300,380 1440,540 1440,900 0,900"/>
+  <polygon class="snowcap" points="560,300 610,365 575,352 545,378 515,350"/>
+  <polygon class="snowcap" points="940,350 985,410 950,398 922,420 898,396"/>
+  <polygon class="mountain near" points="0,650 260,470 470,640 720,455 980,650 1210,500 1440,640 1440,900 0,900"/>
+  <!-- castle on the hill -->
+  <g class="castle">
+    <path d="M70,640 Q210,545 360,640 L360,900 L70,900 Z" class="hill"/>
+    <rect x="168" y="452" width="96" height="150"/><rect x="128" y="492" width="42" height="112"/><rect x="262" y="492" width="42" height="112"/>
+    <polygon points="160,452 216,392 272,452"/><polygon points="120,492 149,440 178,492"/><polygon points="254,492 283,440 312,492"/>
+    <rect x="212" y="360" width="5" height="42"/><polygon class="flag" points="217,360 248,369 217,379"/>
+    <rect class="window" x="205" y="482" width="20" height="32" rx="10"/><rect class="window" x="142" y="522" width="14" height="24" rx="7"/>
+    <rect class="window" x="276" y="522" width="14" height="24" rx="7"/><rect class="window" x="182" y="540" width="14" height="22" rx="7"/>
+    <rect class="window" x="236" y="540" width="14" height="22" rx="7"/>
+    <path class="gate" d="M196,602 v-38 a20,20 0 0 1 40,0 v38 Z"/>
+  </g>
+  <g class="forest">
+    <use href="#pine" transform="translate(420,690) scale(1.15)"/><use href="#pine" transform="translate(486,712) scale(.85)"/>
+    <use href="#pine" transform="translate(1010,700) scale(1.05)"/><use href="#pine" transform="translate(1082,724) scale(.8)"/>
+    <use href="#pine" transform="translate(1320,690) scale(1.25)"/><use href="#pine" transform="translate(1392,720) scale(.9)"/>
+    <use href="#pine" transform="translate(52,724) scale(.95)"/><use href="#pine" transform="translate(620,726) scale(.7)"/>
+    <use href="#pine" transform="translate(850,730) scale(.65)"/>
+  </g>
+  <path class="ground" d="M0,742 Q360,690 720,736 T1440,728 L1440,900 L0,900 Z"/>
+  <path class="ground-shine" d="M0,760 Q420,716 860,752 T1440,748 L1440,900 L0,900 Z"/>
+</svg>
+
+<!-- Sleigh flyby -->
+<div id="sleigh" aria-hidden="true">
+  <svg viewBox="0 0 260 80">
+    <path d="M8,34 q10,-14 24,-10 l8,-12 5,3 -5,11 q14,2 18,12 l22,-4 3,7 -24,6 q-4,10 -18,10 l-22,2 q-12,-4 -11,-25Z"/>
+    <path d="M78,30 q8,-16 22,-14 l7,-13 5,3 -4,12 q13,3 16,14 l20,-3 3,7 -22,5 q-4,9 -17,9 l-20,2 q-11,-5 -10,-22Z" transform="translate(6,4) scale(.92)"/>
+    <path d="M168,38 h58 q4,18 -14,24 h-34 q-14,-6 -10,-24Z"/>
+    <path d="M158,72 q40,10 82,0" fill="none" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="196" cy="28" r="11"/><path d="M184,38 q12,-8 26,0 l4,14 h-34Z"/>
+    <rect x="214" y="22" width="20" height="18" rx="3"/><path d="M224,22 v18 M214,31 h20" stroke-width="3"/>
+  </svg>
+  <span class="trail"></span>
+</div>
+
+<header class="topbar">
+  <div class="brand">M✦ <span>MARRYANNN</span></div>
+  <div class="countdown" id="countdown">Counting the sleeps…</div>
+</header>
+
+<main class="stage">
+  <!-- The tree -->
+  <section class="tree-wrap" id="treeWrap" aria-label="Enchanted Christmas tree. Tap the ornaments.">
+    <div class="star" id="star">✦</div>
+    <svg class="tree" viewBox="0 0 320 430" aria-hidden="true">
+      <rect x="146" y="378" width="28" height="42" rx="5" class="trunk"/>
+      <path class="foliage f1" d="M160,18 C190,78 224,112 248,142 C214,150 106,150 72,142 C96,112 130,78 160,18Z"/>
+      <path class="foliage f2" d="M160,96 C202,166 244,204 276,238 C226,250 94,250 44,238 C76,204 118,166 160,96Z"/>
+      <path class="foliage f3" d="M160,182 C214,262 262,306 300,344 C238,360 82,360 20,344 C58,306 106,262 160,182Z"/>
+      <path class="garland" d="M84,140 Q160,176 238,138"/>
+      <path class="garland" d="M58,234 Q160,278 264,232"/>
+      <path class="garland" d="M38,338 Q160,388 284,336"/>
+    </svg>
+    <div id="lights" aria-hidden="true"></div>
+    <button class="ornament red" style="--x:38%;--y:34%" data-note="659.25" aria-label="Red ornament"></button>
+    <button class="ornament gold" style="--x:62%;--y:42%" data-note="783.99" aria-label="Gold ornament"></button>
+    <button class="ornament pink" style="--x:30%;--y:58%" data-note="880" aria-label="Pink ornament"></button>
+    <button class="ornament blue" style="--x:70%;--y:64%" data-note="1046.5" aria-label="Blue ornament"></button>
+    <button class="ornament gold" style="--x:48%;--y:76%" data-note="1318.5" aria-label="Gold ornament"></button>
+    <div class="gifts" aria-hidden="true"><span class="gift g1"></span><span class="gift g2"></span><span class="gift g3"></span></div>
+  </section>
+
+  <!-- The wish -->
+  <section class="card" aria-live="polite">
+    <p class="eyebrow">✦ A fairytale Christmas wish ✦</p>
+    <h1>Merry<br>Christmas</h1>
+    <p class="to-line" id="toLine">to someone truly special</p>
+    <p class="message" id="message">May your days sparkle like fresh snow under moonlight, may love find you in every small moment, and may the new year open like the first page of your favourite story.</p>
+    <p class="from-line" id="fromLine">with love, always</p>
+    <button class="voice-btn" id="voiceBtn" type="button">🔊 Hear your wish read aloud</button>
+    <p class="hint">Tap the ornaments, they sing. Find the 5 hidden sparkles ✦</p>
+  </section>
+</main>
+
+<!-- Snow globe with the sender photo -->
+<div class="globe-wrap" id="globeWrap" role="button" tabindex="0" aria-label="Shake the snow globe">
+  <div class="globe">
+    <img id="globePhoto" alt="Sender photo inside the snow globe" hidden>
+    <div class="globe-placeholder" id="globePlaceholder">✦<span>photo<br>here</span></div>
+    <div class="globe-snow" id="globeSnow" aria-hidden="true"></div>
+    <div class="globe-shine" aria-hidden="true"></div>
+  </div>
+  <div class="globe-base"><span id="globeName">M✦</span></div>
+  <p class="globe-label">shake me</p>
+</div>
+
+<!-- Hidden magic hunt -->
+<button class="hidden-magic" style="--x:9%;--y:36%" aria-label="Hidden sparkle">✦</button>
+<button class="hidden-magic" style="--x:88%;--y:20%" aria-label="Hidden sparkle">✦</button>
+<button class="hidden-magic" style="--x:17%;--y:76%" aria-label="Hidden sparkle">✦</button>
+<button class="hidden-magic" style="--x:84%;--y:70%" aria-label="Hidden sparkle">✦</button>
+<button class="hidden-magic" style="--x:50%;--y:13%" aria-label="Hidden sparkle">✦</button>
+<div class="magic-counter" id="magicCounter" hidden>✦ Magic found 0/5</div>
+<div class="toast" id="toast" hidden></div>
+
+<nav class="controls" aria-label="Christmas wish actions">
+  <button id="wishBtn"><span class="nav-icon">🏮</span><span class="nav-label">Wish</span></button>
+  <button id="createBtn"><span class="nav-icon">💌</span><span class="nav-label">Create</span></button>
+  <button id="musicBtn"><span class="nav-icon">♪</span><span class="nav-label">Music</span></button>
+  <button id="shareBtn"><span class="nav-icon">↗</span><span class="nav-label">Share</span></button>
+</nav>
+
+<div id="lanternLayer" aria-hidden="true"></div>
+<div id="burstLayer" aria-hidden="true"></div>
+
+<!-- Bottom sheet panel -->
+<div class="scrim" id="scrim" hidden></div>
+<section class="panel" id="panel" hidden aria-modal="true" role="dialog">
+  <button class="close" id="closePanel" aria-label="Close">×</button>
+
+  <form id="wishForm" hidden>
+    <h2>Make a Christmas wish</h2>
+    <p>Write it, release the lantern, and watch it float to the moon.</p>
+    <label>Your wish
+      <input id="wishInput" maxlength="70" placeholder="e.g. A year full of laughter" autocomplete="off">
+    </label>
+    <button class="primary" type="submit">Release my lantern 🏮</button>
+  </form>
+
+  <form id="createForm" hidden>
+    <h2>Send this fairytale</h2>
+    <p>Personalize it, copy your link, and send it to someone you love.</p>
+    <label>To <input id="inTo" maxlength="40" placeholder="Their name"></label>
+    <label>From <input id="inFrom" maxlength="40" placeholder="Your name"></label>
+    <label>Your message
+      <textarea id="inMsg" rows="3" maxlength="220" placeholder="Write something from your heart…"></textarea>
+    </label>
+    <label>Your photo for the snow globe 📸
+      <input id="inPhoto" type="file" accept="image/*">
+    </label>
+    <p class="photo-note" id="photoNote">It gets tucked tiny into your link, inside the globe.</p>
+    <label>Whose photo is it?
+      <select id="inPhotoWho">
+        <option value="me">Mine, I am sending it</option>
+        <option value="them">Theirs, the person receiving it</option>
+      </select>
+    </label>
+    <label>Fairytale theme
+      <select id="inTheme">
+        <option value="midnight">Midnight Gold</option>
+        <option value="rose">Rose Fairytale</option>
+        <option value="emerald">Emerald Forest</option>
+      </select>
+    </label>
+    <button class="primary" type="submit">Create my link ✨</button>
+    <div class="link-row" id="linkRow" hidden>
+      <input id="outLink" readonly>
+      <button type="button" id="copyBtn">Copy</button>
+    </div>
+    <a class="whatsapp" id="waLink" target="_blank" rel="noopener" hidden>Send on WhatsApp 💬</a>
+  </form>
+</section>
+
+<!-- Storybook cover -->
+<div class="cover" id="cover">
+  <div class="book">
+    <p class="book-eyebrow">M✦ MARRYANNN presents</p>
+    <h2>Once Upon<br>a Christmas</h2>
+    <div class="seal">✦</div>
+    <p class="cover-to" id="coverTo">A wish is waiting for you</p>
+    <button class="open-btn" id="openBtn">Open your wish</button>
+    <p class="cover-note">Sound on for the music box ♪</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
